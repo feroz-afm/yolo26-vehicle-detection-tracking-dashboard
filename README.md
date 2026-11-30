@@ -19,3 +19,28 @@ ByteTrack, then render a live analytics dashboard beside the video.**
 ![YOLO26 vehicle analytics dashboard output](assets/demo_output.jpg)
 
 <p align="center"><i>Output frame: tracked vehicles with IDs, a detection summary (top-left) and the analytics dashboard (right).</i></p>
+
+## 📌 Overview
+
+This project turns an ordinary road video into a traffic-monitoring view. Every frame is processed in four steps:
+
+1. **YOLO26** detects vehicles.
+2. **ByteTrack** gives each vehicle a stable ID across frames.
+3. The vehicles are counted by class and by apparent size.
+4. A **side-by-side analytics dashboard** is drawn and the result is saved as a new MP4.
+
+It started as a [Kaggle notebook](https://www.kaggle.com/code/ferozahmedds/yolo26-traffic-vehicle-detection-and-counting-dash)
+and is now also a small, tested Python package with a command-line interface.
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🎯 **Detection** | YOLO26 (COCO pretrained): car, motorcycle, bus, truck |
+| 🔁 **Tracking** | ByteTrack with persistent IDs (`car ID:12`) |
+| 🔢 **Counting** | Live count, peak count, unique tracks, per-class counts |
+| 📏 **Size analysis** | Small / medium / large by share of the frame area |
+| 📊 **Dashboard** | Live line chart, class bar chart and size bar chart beside the video |
+| 🎬 **Output** | Annotated MP4 (video + dashboard) and an optional per-frame CSV |
+| ⚙️ **Configurable** | Model size, thresholds, tracker and panel width through CLI flags or YAML |
+| ✅ **Tested** | Unit tests and GitHub Actions CI |
