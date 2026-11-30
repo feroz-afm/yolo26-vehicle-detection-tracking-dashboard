@@ -93,3 +93,16 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 </table>
 
 Full guide: [docs/DASHBOARD.md](docs/DASHBOARD.md)
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/feroz-afm/yolo26-vehicle-detection-tracking-dashboard.git
+cd yolo26-vehicle-detection-tracking-dashboard
+pip install -r requirements.txt
+```
+
+**Requirements:**
+- Python 3.10+
+- A CUDA GPU is recommended. CPU works but is slower.
+- The YOLO26 weights (`yolo26n.pt`) download automatically on the first run.
