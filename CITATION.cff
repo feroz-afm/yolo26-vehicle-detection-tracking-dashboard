@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "YOLO26 Vehicle Detection, Tracking and Analytics Dashboard"
+authors:
+  - family-names: Ahmed
+    given-names: Md Feroz
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/feroz-afm/yolo26-vehicle-detection-tracking-dashboard"
+keywords:
+  - YOLO26
+  - vehicle detection
+  - object tracking
+  - ByteTrack
+  - traffic analytics
+  - computer vision
