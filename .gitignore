@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.ruff_cache/
+
+# Videos, weights and outputs
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.pt
+*.onnx
+outputs/
+runs/
+data/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
