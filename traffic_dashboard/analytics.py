@@ -28,3 +28,35 @@ class FrameStats:
         self.live_count += 1
         self.class_counts[class_name] += 1
         self.size_counts[get_size_category(area, frame_area)] += 1
+
+
+class TrackMemory:
+    """Remembers every (class, track id) pair seen so far."""
+
+    def __init__(self):
+        self.seen = set()
+
+    def add(self, class_name, track_id):
+        if track_id is not None:
+            self.seen.add((class_name, track_id))
+
+    def __len__(self):
+        return len(self.seen)
+
+    def per_class(self):
+        counts = defaultdict(int)
+        for class_name, _ in self.seen:
+            counts[class_name] += 1
+        return dict(counts)
+
+
+class RunningStats:
+    """Live-count history (for the line chart) and the peak count."""
+
+    def __init__(self, history_length=80):
+        self.history = deque(maxlen=history_length)
+        self.peak = 0
+
+    def update(self, live_count):
+        self.history.append(live_count)
+        self.peak = max(self.peak, live_count)
