@@ -1,0 +1,11 @@
+# Default settings (same values as the Kaggle notebook run)
+model: yolo26n.pt          # yolo26n / s / m / l / x - larger is slower but more accurate
+tracker: configs/bytetrack.yaml
+conf: 0.25                 # minimum detection confidence
+iou: 0.50                  # NMS IoU threshold
+panel_width: 420           # width of the analytics dashboard in pixels
+history_length: 80         # frames shown in the live line chart
+device: null               # null = auto, 0 = first GPU, cpu = CPU
+# source: data/traffic.mp4
+# output: outputs/dashboard_output.mp4
+# csv: outputs/frame_counts.csv
