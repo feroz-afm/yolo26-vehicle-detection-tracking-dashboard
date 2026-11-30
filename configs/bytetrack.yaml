@@ -1,0 +1,8 @@
+# ByteTrack settings (Ultralytics defaults). Tune these to change ID stability.
+tracker_type: bytetrack
+track_high_thresh: 0.25    # threshold for the first association
+track_low_thresh: 0.1      # threshold for the second association
+new_track_thresh: 0.25     # minimum score to start a new track
+track_buffer: 30           # frames to keep a lost track alive (higher = fewer ID switches after occlusion)
+match_thresh: 0.8          # matching threshold
+fuse_score: true           # fuse confidence with IoU distance before matching
