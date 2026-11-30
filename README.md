@@ -69,3 +69,27 @@ flowchart LR
 - So vehicles keep the same ID when they are partly hidden.
 
 More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+## 📊 The Dashboard
+
+<table>
+<tr>
+<td width="28%"><img src="assets/dashboard_panel.jpg" alt="Analytics dashboard panel"></td>
+<td>
+
+**Detection Summary** (top-left of the video)
+- **Live Objects**: vehicles in the current frame
+- **Unique Tracks**: distinct vehicle IDs seen so far
+- **Car / Motorcycle / Bus / Truck**: per-class counts in the current frame
+
+**Analytics Dashboard** (right panel)
+- **Live / Peak**: the current count and the highest count so far
+- **Total Objects per Frame**: line chart of the last 80 frames
+- **Vehicle Count by Class**: 🟥 car · 🟩 motorcycle · 🟦 bus · 🟨 truck
+- **Object Counts by Size Category**: small < 1.5 % · medium < 6 % · large ≥ 6 % of the frame area
+
+</td>
+</tr>
+</table>
+
+Full guide: [docs/DASHBOARD.md](docs/DASHBOARD.md)
