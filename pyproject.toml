@@ -1,0 +1,19 @@
+[project]
+name = "traffic-dashboard"
+version = "1.0.0"
+description = "YOLO26 vehicle detection, tracking and real-time analytics dashboard for traffic videos"
+authors = [{ name = "Md Feroz Ahmed", email = "ferozahmedafm@gmail.com" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
