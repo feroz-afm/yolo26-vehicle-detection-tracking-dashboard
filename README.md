@@ -106,3 +106,38 @@ pip install -r requirements.txt
 - Python 3.10+
 - A CUDA GPU is recommended. CPU works but is slower.
 - The YOLO26 weights (`yolo26n.pt`) download automatically on the first run.
+
+## 🚀 Usage
+
+### Command line
+```bash
+# Basic run: writes outputs/dashboard_output.mp4
+python run.py --source traffic.mp4
+
+# Save per-frame counts as well
+python run.py --source traffic.mp4 --output outputs/result.mp4 --csv outputs/counts.csv
+
+# Larger model, stricter threshold, first GPU
+python run.py --source traffic.mp4 --model yolo26s.pt --conf 0.35 --device 0
+
+# Use a YAML config and the tunable ByteTrack settings
+python run.py --source traffic.mp4 --config configs/default.yaml --tracker configs/bytetrack.yaml
+```
+
+At the end the run prints a summary:
+```text
+Done: {'frames': ..., 'fps': ..., 'peak_live': ..., 'unique_tracks': ..., 'unique_by_class': {'car': ..., 'truck': ...}, 'output': 'outputs/dashboard_output.mp4'}
+```
+
+### Python API
+```python
+from traffic_dashboard.config import Settings
+from traffic_dashboard.pipeline import process_video
+
+summary = process_video("traffic.mp4", "outputs/result.mp4", Settings(conf=0.3), csv_path="outputs/counts.csv")
+```
+
+### Kaggle notebook
+Open [`notebooks/yolo26-traffic-vehicle-detection-and-counting-dash.ipynb`](notebooks/yolo26-traffic-vehicle-detection-and-counting-dash.ipynb)
+or the [live Kaggle version](https://www.kaggle.com/code/ferozahmedds/yolo26-traffic-vehicle-detection-and-counting-dash).
+Turn on a GPU and attach the `ferozahmedds/vehicle-object-tracking-dataset` dataset.
