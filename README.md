@@ -183,3 +183,48 @@ yolo26-vehicle-detection-tracking-dashboard/
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## 📈 Results
+
+| Item | Value |
+|---|---|
+| Input | 1920×1080 highway video, about 11,500 frames |
+| Model | YOLO26n (COCO pretrained, 5.3 MB) |
+| Tracker | ByteTrack (conf 0.25, IoU 0.50) |
+| Hardware | NVIDIA Tesla P100 16 GB (Kaggle) |
+| Output | 2340×1080 MP4 (video + 420 px dashboard) |
+
+In the sample frame above:
+- 7 vehicles are live: 6 cars and 1 truck.
+- The peak is 8.
+- 27 unique tracks have been seen so far.
+- Most vehicles are "small" because the camera is mounted high above the road.
+
+### Limitations
+- No ground-truth labels, so there is **no quantitative tracking evaluation** (MOTA / IDF1).
+- Class bars show **per-frame** counts. Unique tracks are cumulative but can be inflated by ID switches.
+- COCO has no *van* class, so vans appear as **truck**. Local vehicles such as CNG or rickshaws need fine-tuning.
+- Size categories measure **apparent** size, which depends on camera distance and angle.
+
+Details: [docs/RESULTS.md](docs/RESULTS.md)
+
+## 🗺️ Roadmap
+- [ ] Line-crossing counter (in / out per direction)
+- [ ] Speed estimation with perspective calibration
+- [ ] Fine-tuned model for Bangladeshi traffic (CNG, rickshaw, easy-bike)
+- [ ] Webcam / RTSP live input and a Streamlit web dashboard
+- [ ] MOT benchmark evaluation (MOTA, IDF1)
+
+## 🙏 Acknowledgements
+- [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) (G. Jocher et al., *Ultralytics YOLO26: Unified Real-Time End-to-End Vision Models*, [arXiv:2606.03748](https://arxiv.org/abs/2606.03748))
+- [ByteTrack](https://github.com/FoundationVision/ByteTrack) (Y. Zhang et al., *ByteTrack: Multi-Object Tracking by Associating Every Detection Box*, ECCV 2022, [arXiv:2110.06864](https://arxiv.org/abs/2110.06864))
+- [OpenCV](https://opencv.org/), and Kaggle for the free GPU
+
+## 📜 License
+[MIT](LICENSE). If you use this project, please cite it with [CITATION.cff](CITATION.cff).
+
+## 👤 Author
+**Md Feroz Ahmed** · AI Engineer & Researcher · CSE, Pundra University of Science & Technology
+[GitHub](https://github.com/feroz-afm) · [Kaggle](https://www.kaggle.com/ferozahmedds) · [Portfolio](https://feroz-portfolio-h82y.vercel.app)
+
+⭐ If this project helped you, please give it a star!
