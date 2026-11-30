@@ -1,41 +1,21 @@
-# yolo26-vehicle-detection-tracking-dashboard
-YOLO26-based vehicle detection, tracking, and real-time analytics dashboard for traffic monitoring videos.
+<div align="center">
 
+# 🚗 YOLO26 Vehicle Detection, Tracking & Analytics Dashboard
 
-# YOLO26 Vehicle Analytics Dashboard
+**Real-time traffic video analytics: detect and track cars, motorcycles, buses and trucks with YOLO26 and
+ByteTrack, then render a live analytics dashboard beside the video.**
 
-This project implements a YOLO26-based computer vision system for vehicle detection, tracking, and real-time traffic analytics from road video footage.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![YOLO26](https://img.shields.io/badge/YOLO26-Ultralytics-111F68)
+![ByteTrack](https://img.shields.io/badge/Tracker-ByteTrack-orange)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)
+![CI](https://github.com/feroz-afm/yolo26-vehicle-detection-tracking-dashboard/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-The system detects and tracks multiple vehicle classes including cars, motorcycles, buses, and trucks. It also generates a dashboard-style output showing live object counts, class-wise vehicle distribution, tracking summary, and object size categories.
+</div>
 
-## Features
+![YOLO26 vehicle analytics dashboard output](assets/demo_output.jpg)
 
-- Vehicle detection using YOLO26
-- Object tracking with ByteTrack
-- Real-time vehicle count overlay
-- Class-wise counting for car, motorcycle, bus, and truck
-- Analytics dashboard visualization
-- Output video generation with detection and charts
-
-## Classes
-
-- Car
-- Motorcycle
-- Bus
-- Truck
-
-## Tech Stack
-
-- Python
-- YOLO26 / Ultralytics
-- OpenCV
-- ByteTrack
-- Kaggle Notebook
-
-## Output
-
-The final output combines the detected traffic video with a real-time analytics dashboard for vehicle monitoring and visualization.
-
-## Links
-
-Kaggle Notebook:https://www.kaggle.com/code/ferozahmedds/yolo26-traffic-vehicle-detection-and-counting-dash
+<p align="center"><i>Output frame: tracked vehicles with IDs, a detection summary (top-left) and the analytics dashboard (right).</i></p>
