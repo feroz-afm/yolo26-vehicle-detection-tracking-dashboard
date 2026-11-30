@@ -141,3 +141,45 @@ summary = process_video("traffic.mp4", "outputs/result.mp4", Settings(conf=0.3),
 Open [`notebooks/yolo26-traffic-vehicle-detection-and-counting-dash.ipynb`](notebooks/yolo26-traffic-vehicle-detection-and-counting-dash.ipynb)
 or the [live Kaggle version](https://www.kaggle.com/code/ferozahmedds/yolo26-traffic-vehicle-detection-and-counting-dash).
 Turn on a GPU and attach the `ferozahmedds/vehicle-object-tracking-dataset` dataset.
+
+## 🛠️ Configuration
+
+| Setting | Default | Description |
+|---|---|---|
+| `--model` | `yolo26n.pt` | YOLO26 weights (`n`, `s`, `m`, `l`, `x`) |
+| `--tracker` | `bytetrack.yaml` | Tracker config (`configs/bytetrack.yaml` to tune) |
+| `--conf` | `0.25` | Detection confidence threshold |
+| `--iou` | `0.50` | NMS IoU threshold |
+| `--panel-width` | `420` | Dashboard width in pixels |
+| `--device` | auto | `0` for GPU, `cpu` for CPU |
+| `--csv` | off | Per-frame counts file |
+
+All options are described in [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
+
+## 🗂️ Project Structure
+
+```
+yolo26-vehicle-detection-tracking-dashboard/
+├── traffic_dashboard/          # Python package
+│   ├── config.py               # classes, colours, size thresholds, Settings
+│   ├── analytics.py            # size categories, frame stats, track memory
+│   ├── drawing.py              # boxes, labels, detection summary overlay
+│   ├── dashboard.py            # analytics panel (line + bar charts)
+│   ├── video_io.py             # video reader / writer
+│   └── pipeline.py             # process_frame, process_video
+├── run.py                      # command-line interface
+├── configs/
+│   ├── default.yaml            # default settings
+│   └── bytetrack.yaml          # tunable tracker parameters
+├── notebooks/                  # original Kaggle notebook
+├── tests/                      # pytest unit tests
+├── docs/                       # architecture, dashboard, configuration, results
+├── assets/                     # screenshots
+├── .github/workflows/ci.yml    # lint + tests on every push
+├── requirements.txt
+├── pyproject.toml
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── CHANGELOG.md
+└── LICENSE
+```
