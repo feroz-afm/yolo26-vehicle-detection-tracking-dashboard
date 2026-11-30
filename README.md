@@ -44,3 +44,28 @@ and is now also a small, tested Python package with a command-line interface.
 | 🎬 **Output** | Annotated MP4 (video + dashboard) and an optional per-frame CSV |
 | ⚙️ **Configurable** | Model size, thresholds, tracker and panel width through CLI flags or YAML |
 | ✅ **Tested** | Unit tests and GitHub Actions CI |
+
+## 🧠 How It Works
+
+```mermaid
+flowchart LR
+    A[🎥 Traffic video] --> B[YOLO26<br/>detection]
+    B --> C[ByteTrack<br/>IDs]
+    C --> D[Keep vehicle classes<br/>2 · 3 · 5 · 7]
+    D --> E[Count by class<br/>and size]
+    E --> F[Boxes + summary<br/>overlay]
+    E --> G[Analytics<br/>dashboard]
+    F --> H[🎬 Output MP4]
+    G --> H
+    E -.-> I[📄 CSV log]
+```
+
+**Why YOLO26?**
+- It uses a dual-head design for native NMS-free end-to-end inference, and removes DFL entirely, which gives a lighter head.
+- This makes it fast enough to run frame by frame on long videos, even with the nano model.
+
+**Why ByteTrack?**
+- It matches high-confidence detections first, then low-confidence ones.
+- So vehicles keep the same ID when they are partly hidden.
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
